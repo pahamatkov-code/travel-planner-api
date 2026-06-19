@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    container_name: travel-planner-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./travel_planner.db
+    restart: unless-stopped

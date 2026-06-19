@@ -1,0 +1,51 @@
+{
+	"info": {
+		"name": "MPV Travel Planner API",
+		"schema": "https://getpostman.com"
+	},
+	"item": [
+		{
+			"name": "Create Project with Places",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Trip to Chicago\",\n  \"description\": \"Exploring museums\",\n  \"start_date\": \"2026-07-15\",\n  \"places\": [\n    {\n      \"external_id\": \"12969\",\n      \"notes\": \"Must see this painting\"\n    }\n  ]\n}"
+				},
+				"url": { "raw": "http://localhost:8000/api/projects", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects"] }
+			}
+		},
+		{
+			"name": "Get All Projects",
+			"request": {
+				"method": "GET",
+				"url": { "raw": "http://localhost:8000/api/projects", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects"] }
+			}
+		},
+		{
+			"name": "Add Place to Existing Project",
+			"request": {
+				"method": "POST",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"external_id\": \"27992\",\n  \"notes\": \"Second exciting artwork checkpoint\"\n}"
+				},
+				"url": { "raw": "http://localhost:8000/api/projects/1/places", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", "1", "places"] }
+			}
+		},
+		{
+			"name": "Update Place (Mark Visited)",
+			"request": {
+				"method": "PUT",
+				"header": [{"key": "Content-Type", "value": "application/json"}],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"notes\": \"Updated notes: Was amazing!\",\n  \"is_visited\": true\n}"
+				},
+				"url": { "raw": "http://localhost:8000/api/projects/1/places/1", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "projects", "1", "places", "1"] }
+			}
+		}
+	]
+}
